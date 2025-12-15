@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card p-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+      <div><h4 class="mb-0">Create Event</h4><div class="small-muted">Add title, time range and resources</div></div>
+      <div><a class="btn btn-outline-light" href="/events"><i class="bi bi-arrow-left"></i> Back</a></div>
+    </div>
+
+    {% if conflicts %}
+      <div class="conflict-box mb-3">
+        <strong>Conflicts detected</strong>
+        <div class="mt-2">
+          {% for cd in conflicts %}
+            <div><strong>{{ cd.resource.resource_name }}</strong>
+              <ul class="muted">
+                {% for c in cd.conflicts %}
+                  <li>{{ c.title }} — {{ c.start_time }} to {{ c.end_time }}</li>
+                {% endfor %}
+              </ul>
+            </div>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <form method="post" class="row g-3">
+      <div class="col-md-6">
+        <label class="form-label small-muted">Title</label>
+        <input class="form-control form-control-dark" name="title" value="{{ form.title if form else '' }}" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small-muted">Start</label>
+        <input type="datetime-local" class="form-control form-control-dark" name="start_time" value="{{ form.start_time if form else '' }}" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label small-muted">End</label>
+        <input type="datetime-local" class="form-control form-control-dark" name="end_time" value="{{ form.end_time if form else '' }}" required>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label small-muted">Description (optional)</label>
+        <textarea class="form-control form-control-dark" name="description" rows="2">{{ form.description if form else '' }}</textarea>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label small-muted">Resources (select multiple)</label>
+        <select class="form-select form-select-dark" name="resources" multiple size="5">
+          {% for r in resources %}
+            <option value="{{ r.resource_id }}">{{ r.resource_name }} ({{ r.resource_type or '—' }})</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit"><i class="bi bi-calendar-plus"></i> Create Event</button>
+      </div>
+    </form>
+  </div>
+{% endblock %}

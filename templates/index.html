@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block content %}
+  <!-- Top row: Title + actions -->
+  <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;">
+    <div>
+      <h1 style="margin:0 0 6px 0;">Welcome — Event Scheduler</h1>
+      <div class="muted" style="font-size:0.95rem;">Professional UI • Demo-ready</div>
+    </div>
+
+    <div style="display:flex;gap:10px;align-items:center;">
+      <a class="btn btn-light text-dark me-2" href="/seed-demo"><i class="bi bi-recycle me-1"></i> Seed demo</a>
+      <a class="btn btn-primary" href="/reports/utilisation"><i class="bi bi-graph-up me-1"></i> Utilisation Report</a>
+    </div>
+  </div>
+
+  <!-- Stats row: 3 cards -->
+  <div class="row g-3" style="margin-bottom:18px;">
+    <div class="col-md-4">
+      <div class="card-soft" style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:110px;">
+        <div>
+          <div class="stat-number">{{ resources_count }}</div>
+          <div class="stat-label">Resources</div>
+          <div class="small-muted" style="margin-top:8px;">Manage rooms, equipment, people</div>
+        </div>
+        <div style="text-align:right;opacity:0.9;">
+          <i class="bi bi-people-fill" style="font-size:2.2rem;color:var(--accent2);"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card-soft" style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:110px;">
+        <div>
+          <div class="stat-number">{{ events_count }}</div>
+          <div class="stat-label">Events</div>
+          <div class="small-muted" style="margin-top:8px;">Workshops, classes, meetings</div>
+        </div>
+        <div style="text-align:right;opacity:0.9;">
+          <i class="bi bi-calendar3" style="font-size:2.2rem;color:var(--accent1);"></i>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <div class="card-soft" style="display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:110px;">
+        <div>
+          <div class="stat-number">{{ conflicts_count }}</div>
+          <div class="stat-label">Conflicts</div>
+          <div class="small-muted" style="margin-top:8px;">Shows detected double-bookings</div>
+        </div>
+        <div style="text-align:right;opacity:0.9;">
+          <i class="bi bi-exclamation-triangle-fill" style="font-size:2.2rem;color:#ff9f43;"></i>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick actions card -->
+  <div class="card-soft" style="margin-bottom:18px;display:flex;align-items:center;justify-content:space-between;">
+    <div>
+      <div style="font-weight:700;">Quick actions</div>
+      <div class="muted" style="font-size:0.95rem;">Common tasks — seed, create, and report</div>
+    </div>
+
+    <div style="display:flex;gap:8px;">
+  <a class="btn btn-white btn-light text-dark" href="/resources/create"><i class="bi bi-plus-lg me-1"></i> New Resource</a>
+  <a class="btn btn-primary" href="/events/create"><i class="bi bi-calendar-plus me-1"></i> New Event</a>
+  <a class="btn btn-white btn-light text-dark" href="/reports/utilisation"><i class="bi bi-file-earmark-text me-1"></i> Open Report</a>
+</div>
+
+  </div>
+
+  
+
+  <!-- Small stats + footer -->
+  <div style="text-align:center;margin-top:18px;padding-bottom:18px;">
+    <small class="muted">Built with Flask • Modern UI • Seed demo at <code>/seed-demo</code></small>
+  </div>
+{% endblock %}

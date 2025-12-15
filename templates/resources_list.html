@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;">
+  <div>
+    <h1 style="margin:0;">Resources</h1>
+    <div class="muted">Manage rooms, equipment and people</div>
+  </div>
+
+  <div style="display:flex;gap:10px;">
+    <a class="btn btn-light text-dark" href="/"><i class="bi bi-arrow-left me-1"></i> Home</a>
+    <a class="btn btn-primary" href="/resources/create"><i class="bi bi-plus-lg me-1"></i> New Resource</a>
+  </div>
+</div>
+
+{% if resources %}
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;">
+
+    {% for r in resources %}
+      <div class="card-soft" style="padding:14px; display:flex; flex-direction:column; justify-content:space-between;">
+
+        <div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <div style="font-weight:700;font-size:1rem;">{{ r.resource_name }}</div>
+              <div class="muted" style="font-size:0.9rem;margin-top:6px;">{{ r.resource_type or '—' }}</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="cell-badge">{{ r.allocations|length }} bookings</div>
+            </div>
+          </div>
+
+          <div style="margin-top:10px;font-size:0.95rem;">
+            <div class="muted">Upcoming / recent</div>
+            <div style="margin-top:8px;">
+              {% if r.allocations %}
+                <ul style="margin:0;padding-left:18px;">
+                  {% for alloc in r.allocations|sort(attribute='event.start_time') %}
+                    <li style="margin-bottom:6px;">
+                      <strong>{{ alloc.event.title }}</strong>
+                      <div class="muted" style="font-size:0.9rem;">
+                        {{ alloc.event.start_time.strftime("%d %b %Y, %H:%M") }}
+                        &nbsp;→&nbsp;
+                        {{ alloc.event.end_time.strftime("%H:%M") }}
+                      </div>
+                    </li>
+                  {% endfor %}
+                </ul>
+              {% else %}
+                <div class="muted">No bookings</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <!-- Edit / Delete actions -->
+        <div style="margin-top:12px;display:flex;gap:10px;align-items:center;">
+          <a href="/resources/edit/{{ r.resource_id }}" title="Edit" class="btn btn-sm btn-outline-light">
+            <i class="bi bi-pencil-square me-1"></i> Edit
+          </a>
+
+          <form method="POST" action="/resources/delete/{{ r.resource_id }}" onsubmit="return confirm('Are you sure you want to delete this resource?');" style="display:inline;">
+            <button class="btn btn-sm btn-light text-dark" type="submit" title="Delete">
+              <i class="bi bi-trash-fill me-1" style="color:#e63946;"></i> Delete
+            </button>
+          </form>
+        </div>
+
+      </div>
+    {% endfor %}
+
+  </div>
+
+{% else %}
+  <div class="card-soft" style="padding:18px;text-align:center;">
+    <div class="muted">No resources yet. Click <a href="/resources/create">New Resource</a> to add one.</div>
+  </div>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:780px;margin:0 auto;">
+  <div class="card-soft" style="padding:18px;">
+    <h2>Edit Resource</h2>
+
+    <form method="post" class="row g-3">
+      <div class="col-md-8">
+        <label class="form-label small-muted">Name</label>
+        <input class="form-control form-control-dark" name="resource_name" value="{{ resource.resource_name }}" required>
+      </div>
+
+      <div class="col-md-4">
+        <label class="form-label small-muted">Type</label>
+        <input class="form-control form-control-dark" name="resource_type" value="{{ resource.resource_type }}">
+      </div>
+
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit">Save</button>
+        <a class="btn btn-light text-dark ms-2" href="/resources">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}

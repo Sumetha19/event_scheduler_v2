@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block content %}
+  <div style="max-width:780px;margin:0 auto;">
+    <div class="card-soft" style="padding:18px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <div>
+          <h2 style="margin:0;">Create Resource</h2>
+          <div class="muted" style="font-size:0.95rem;">Add a room, equipment or person</div>
+        </div>
+        <div>
+          <a class="btn btn-outline-light text-dark" href="/resources"><i class="bi bi-arrow-left me-1"></i> Back</a>
+        </div>
+      </div>
+
+      <form method="post" class="row g-3">
+        <div class="col-md-8">
+          <label class="form-label small-muted">Name</label>
+          <input class="form-control form-control-dark" name="resource_name" placeholder="e.g., Room A / Projector 1 / Instructor Alice" required>
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label small-muted">Type</label>
+          <input class="form-control form-control-dark" name="resource_type" placeholder="room / equipment / instructor">
+        </div>
+
+        <div class="col-12">
+          <button class="btn btn-primary" type="submit"><i class="bi bi-save me-1"></i> Create Resource</button>
+          <a class="btn btn-light text-dark ms-2" href="/resources">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock %}

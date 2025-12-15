@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+{% block content %}
+  <div class="card p-4">
+    <div class="d-flex justify-content-between mb-3">
+      <div>
+        <h4 class="mb-0">Utilisation Report</h4>
+        <div class="small-muted">Hours used per resource in a date range</div>
+      </div>
+      <div><a class="btn btn-outline-light" href="/"><i class="bi bi-arrow-left"></i> Home</a></div>
+    </div>
+
+    <form method="post" class="row g-3 mb-3">
+      <div class="col-md-5">
+        <label class="form-label small-muted">Range start</label>
+        <input type="datetime-local" class="form-control form-control-dark" name="range_start" required>
+      </div>
+      <div class="col-md-5">
+        <label class="form-label small-muted">Range end</label>
+        <input type="datetime-local" class="form-control form-control-dark" name="range_end" required>
+      </div>
+      <div class="col-md-2 d-flex align-items-end">
+        <button class="btn btn-primary w-100" type="submit"><i class="bi bi-graph-up"></i> Generate</button>
+      </div>
+    </form>
+    <form method="POST" action="/reports/utilisation/csv" style="margin-top:10px;">
+    <input type="hidden" name="start" value="{{ start }}">
+    <input type="hidden" name="end" value="{{ end }}">
+    <button class="btn btn-light text-dark">
+        <i class="bi bi-file-earmark-arrow-down-fill me-1"></i> Download CSV
+    </button>
+    </form>
+
+
+    {% if started %}
+      <div class="table-responsive">
+        <table class="table table-dark table-striped">
+          <thead><tr><th>Resource</th><th>Hours used</th><th>Upcoming bookings</th></tr></thead>
+          <tbody>
+            {% for row in report %}
+              <tr>
+                <td>{{ row.resource.resource_name }}</td>
+                <td class="text-muted">{{ row.hours }}</td>
+                <td>
+                  {% if row.upcoming %}
+                    <ul class="muted mb-0">
+                      {% for ev in row.upcoming %}
+                        <li>{{ ev.title }} — {{ ev.start_time }} to {{ ev.end_time }}</li>
+                      {% endfor %}
+                    </ul>
+                  {% else %}
+                    <span class="text-muted">No upcoming</span>
+                  {% endif %}
+                </td>
+              </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    {% endif %}
+  </div>
+{% endblock %}

@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:800px;margin:0 auto;">
+  <div class="card-soft" style="padding:18px;">
+    <h2>Edit Event</h2>
+
+    <form method="post" class="row g-3">
+      <div class="col-md-12">
+        <label class="form-label small-muted">Title</label>
+        <input class="form-control form-control-dark" name="title" value="{{ event.title }}" required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label small-muted">Start Time</label>
+        <input type="datetime-local" class="form-control form-control-dark"
+               name="start_time"
+               value="{{ event.start_time.strftime('%Y-%m-%dT%H:%M') }}"
+               required>
+      </div>
+
+      <div class="col-md-6">
+        <label class="form-label small-muted">End Time</label>
+        <input type="datetime-local" class="form-control form-control-dark"
+               name="end_time"
+               value="{{ event.end_time.strftime('%Y-%m-%dT%H:%M') }}"
+               required>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label small-muted">Description</label>
+        <textarea class="form-control form-control-dark" name="description" rows="2">{{ event.description }}</textarea>
+      </div>
+
+      <div class="col-12">
+        <label class="form-label small-muted">Resources</label>
+        <select class="form-select form-select-dark" name="resources" multiple size="5">
+          {% for r in resources %}
+            <option value="{{ r.resource_id }}"
+              {% for a in event.allocations %}
+                {% if a.resource_id == r.resource_id %}selected{% endif %}
+              {% endfor %}>
+              {{ r.resource_name }} ({{ r.resource_type or '—' }})
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <div class="col-12">
+        <button class="btn btn-primary" type="submit">Save Changes</button>
+        <a class="btn btn-light text-dark ms-2" href="/events">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
