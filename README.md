@@ -49,6 +49,8 @@ Screensshots:
 ![alt text](<assets/utilisation report.png>)
 
 
-Screen record vedio:
+## Demo Video
 
-<video controls src="assets/Vedio.mp4" title="Title"></video>
+🎥 Demo video of the application is available here:
+
+[Click to view demo video](assets/Vedio.mp4)
